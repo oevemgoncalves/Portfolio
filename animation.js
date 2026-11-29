@@ -87,6 +87,7 @@ const btnContato = document.getElementById("btnContact");
 const mensagem = document.getElementById("mensagem");
 const numero = "+55 92 992199344 / +55 92 984448956"; // coloque seu número aqui
 
+/*
 btnContato.addEventListener("click", () => {
     // Copia o número para a área de transferência
     navigator.clipboard.writeText(numero).then(() => {
@@ -100,6 +101,7 @@ btnContato.addEventListener("click", () => {
         }, 2000);
     });
 });
+*/
 
 // ===== SCROLL REVEAL =====
 const reveals = document.querySelectorAll('.reveal');
