@@ -1,183 +1,117 @@
 @media screen and (max-width: 768px) {
+    .header {
+        background-color: transparent;
+        border-bottom-color: transparent;
+        padding: 0 24px;
+        justify-content: flex-start;
+        pointer-events: none;
+    }
 
-    .image__logo {
+    .header__logo-link {
         display: none;
     }
 
-    .header {
-        background-color: transparent;
-        position: fixed;
-        backdrop-filter: blur(0px);
-        width: 100%;
-        padding-left: 30px;
-        border: none;
+    .hamburger {
+        display: flex;
+        padding: 10px;
+        margin-left: -10px;
+        pointer-events: auto;
     }
 
     .list__menu {
-        position: absolute;
-        top: 0;
-        right: 0;
-        margin: 0;
+        position: fixed;
+        inset: 0;
         width: 100%;
         height: 100vh;
-        background: #212121;
+        height: 100dvh;
+        padding: 0 32px;
+        background-color: var(--color-bg);
         flex-direction: column;
-        align-items: start;
+        align-items: flex-start;
         justify-content: center;
-        gap: 40px;
-
+        gap: 36px;
         opacity: 0;
+        visibility: hidden;
         pointer-events: none;
         transform: translateY(-20px);
-        transition: all 0.4s ease;
+        transition:
+            opacity 0.35s ease,
+            transform 0.35s ease,
+            visibility 0.35s ease;
+        z-index: 1000;
     }
 
     .list__menu.open {
         opacity: 1;
+        visibility: visible;
         pointer-events: auto;
         transform: translateY(0);
     }
 
     .link__menu {
-        margin-left: 30px;
-        font-size: 2em;
+        font-size: 2rem;
     }
 
-    .hamburger {
-        display: flex;
-    }
-
-
-    .first__session{
-        background: url("/image/oevem05.png");
+    .first__session {
+        background-image:
+            linear-gradient(rgba(18, 18, 18, 0.35), rgba(18, 18, 18, 0.45)),
+            url("../image/oevem05.png");
         background-size: cover;
-        background-position: center center  ;
-        height: 100vh;
-    }
-    
-    .initial__text {
-        font-weight: 200;
-        font-size: 1.2em;
+        background-position: center;
+        padding-bottom: 3rem;
     }
 
-    .text__name {
-        font-size: 2.2em;
-        padding: 10px 0;
-    }
-    .text__cargo {
-        font-weight: 500;
-        font-size: 1.4em;
-    }
-
-    .scroll__text, .linha__vertical {
+    .scroll-indicator {
         display: none;
     }
-    
-   .effect__text{
-        font-size: 2em;
-    }
-    .about-me__container{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-    .about-me__title{
-        font-size: 2.2em;
-    }
 
-    .about-me__text {
-        font-size: 1.2em;
-        text-align: justify;
-        font-weight: 200;
-    }
-
-    .about-me__link__container {
-        width: 100%;
-        text-align: left;
-        margin-top: 10px;
-    }
-
-    .about-me__link {
-        font-size: 1.2em;
-    }
-
-    .img__oevem {
-        width: 90%;
+    .second__session,
+    .third__session {
+        min-height: 70vh;
     }
 
     .project__container {
         flex-direction: column;
         align-items: center;
+        gap: 1.5rem;
+        margin: 2.5rem 0;
+    }
+
+    .project__media {
+        flex: none;
         width: 100%;
+        max-width: 400px;
     }
 
     .project__container__text {
+        align-items: center;
         text-align: center;
-        padding: 15px;
-
-    }
-
-    .project__name {
-        margin-top: 20px;
-    }
-    
-    .image__project {
-        width: 90%;
-    }
-    
-    hr {
-        width: 350px;
-        margin-bottom: 30px;
-    }
-
-    .project__link {
-        font-size: 1em;
     }
 
     .fifth__session {
-        width: 100%;
-        height: 84vh;
-        padding-top: 100px;
-        display: flex;
-        justify-content: center;
-        flex-flow: column nowrap;
+        min-height: 70vh;
+        padding-top: 4rem;
     }
 
-    .fifth__session div {
-        display: flex;
-        flex-flow: column nowrap;
-        gap: 20px;
+    .contact__actions {
+        justify-content: center;
     }
 
     .btn {
-        font-size: 1.2em;
+        width: 100%;
         text-align: center;
-        margin: 0 30px;
     }
 
-    .hr__contact {
-        margin: 0 20px 40px 20px;
+    .mobile__social {
+        margin-top: 2rem;
     }
-    
+
     .mobile__social .contact__images {
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        gap: 40px;
+        margin: 0;
+        gap: 36px;
     }
 
-    .contact__image {
-        display: none;
-    }
-    .text {
-        font-size: 2.6em;
-        padding-left: 30px;
-    }
     .footer {
-        display: block;
-        align-items: flex-start;
-        margin-left: 30px;
-        padding-bottom: 20px;
+        justify-content: flex-start;
     }
 }

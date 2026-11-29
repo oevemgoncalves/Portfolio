@@ -1,54 +1,81 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio</title>
-    <link rel="stylesheet" href="style.css" media="all">
-    <link rel="stylesheet" href="styles/desktop.css" media="screen">
-    <link rel="stylesheet" href="styles/mobile.css" media="screen">
+    <meta name="description" content="Portfólio de Oevem Gonçalves — Desenvolvedor Front-end focado em interfaces modernas, funcionais e intuitivas.">
+    <title>Oevem Gonçalves | Portfólio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abel&family=Doppio+One&family=Inconsolata:wght@200..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles/menu-hamburger.css" media="screen and (min-width: 769px)">
+    <link rel="stylesheet" href="styles/desktop.css" media="screen and (min-width: 1650px)">
+    <link rel="stylesheet" href="styles/mobile.css" media="screen and (max-width: 768px)">
+
+    <script src="animation.js" defer></script>
 </head>
 
 <body>
     <header class="header">
-        <img class="image__logo" src="image/logo_transparent.svg" alt="logo como o nome oevemgonçalves">
-         <div class="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-        <nav class="menu">
-            <ul class="list__menu">
-                <li><a href="#initial" target="_self" class="link__menu">Início</a></li>
-                <li><a href="#about-me" target="_self" class="link__menu">Sobre</a></li>
-                <li><a href="#project" target="_self" class="link__menu">Projetos</a></li>
-                <li><a href="#contact" target="_self" class="link__menu">Contatos</a></li>
+        <a href="#initial" class="header__logo-link" aria-label="Voltar ao início">
+            <img class="image__logo" src="image/logo_transparent.svg" alt="Logo Oevem Gonçalves" width="350" height="44">
+        </a>
+
+        <button
+            type="button"
+            class="hamburger"
+            aria-label="Abrir menu de navegação"
+            aria-expanded="false"
+            aria-controls="primary-menu"
+        >
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
+
+        <nav class="menu" aria-label="Navegação principal">
+            <ul class="list__menu" id="primary-menu">
+                <li><a href="#initial" class="link__menu">Início</a></li>
+                <li><a href="#about-me" class="link__menu">Sobre</a></li>
+                <li><a href="#project" class="link__menu">Projetos</a></li>
+                <li><a href="#contact" class="link__menu">Contatos</a></li>
             </ul>
         </nav>
     </header>
+
     <main class="body__main">
-        <section class="first__session reveal" id="initial">
+        <section class="first__session" id="initial">
             <div class="container__apresentacao">
-                <p class="initial__text reveal">Olá,visitante &#x1F44B</p>
-                <h1 class="text__name reveal">Meu nome é Oevem</h1>
-                <h2 class="text__cargo reveal">Desenvolvedor Front-end</h2>
+                <p class="initial__text">Olá, visitante <span aria-hidden="true">&#x1F44B;</span></p>
+                <h1 class="text__name">Meu nome é Oevem</h1>
+                <h2 class="text__cargo">Desenvolvedor Front-end</h2>
             </div>
 
             <div id="socialOriginal">
-                <div class="contact__images reveal">
-                    <a href="https://github.com/oevemgoncalves" target="_blank"><img src="image/meu_github.svg" alt="Meu github"></a>
-                    <a href="https://www.linkedin.com/in/oevem-rodrigues-a1b915311" target="_blank"><img src="image/meu_linkedin.svg" alt="Meu linkedin"></a>
-                    <a href="mailto:oevemrodrigues2@gmail.com" target="_blank"><img src="image/meu_email.svg" alt="Meu email"></a>
+                <div class="contact__images">
+                    <a href="https://github.com/oevemgoncalves" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Oevem">
+                        <img src="image/meu_github.svg" alt="" width="47" height="47">
+                    </a>
+                    <a href="https://www.linkedin.com/in/oevem-rodrigues-a1b915311" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Oevem">
+                        <img src="image/meu_linkedin.svg" alt="" width="49" height="49">
+                    </a>
+                    <a href="mailto:oevemrodrigues2@gmail.com" aria-label="Enviar e-mail para Oevem">
+                        <img src="image/meu_email.svg" alt="" width="49" height="49">
+                    </a>
                 </div>
             </div>
 
-            <p class="scroll__text">scroll</p>
-            <div class="linha__vertical"></div>
+            <a href="#statement" class="scroll-indicator" aria-label="Rolar para a próxima seção">
+                <span class="scroll__text">scroll</span>
+                <span class="linha__vertical" aria-hidden="true"></span>
+            </a>
         </section>
 
-        <section class="second__session">
-            <div class="parallax-img"></div>
+        <section class="second__session" id="statement">
             <p class="effect__text reveal">Interfaces bem-feitas contam histórias sem precisar de palavras.</p>
         </section>
 
@@ -56,72 +83,91 @@
             <div class="about-me__container">
                 <div class="secondary__container">
                     <h2 class="about-me__title reveal">Sobre mim</h2>
-                    <p class="about-me__text reveal">Sou desenvolvedor front-end dedicado, com foco em criar interfaces
-                        modernas, funcionais e intuitivas. Tenho facilidade em aprender novas tecnologias e busco sempre
-                        aprimorar meus conhecimentos para transformar ideias em soluções criativas e eficientes.</p>
-                    <!-- <div class="about-me__link__container">
-                        <a href="#" class="about-me__link">Saber mais ></a>
-                    </div> -->
+                    <p class="about-me__text reveal">
+                        Sou desenvolvedor front-end dedicado, com foco em criar interfaces modernas, funcionais e
+                        intuitivas. Tenho facilidade em aprender novas tecnologias e busco sempre aprimorar meus
+                        conhecimentos para transformar ideias em soluções criativas e eficientes.
+                    </p>
                 </div>
-                <!-- <img src="image/oevem_grande.png" alt="Imagem de Oevem Gonçalves" class="img__oevem reveal"> -->
             </div>
         </section>
 
         <section class="fourth-session__project" id="project">
             <h2 class="project__title reveal">Projetos</h2>
-            <div class="project__container reveal">
-                <a href="https://study-boost-smoky.vercel.app/" target="_blank"><img src="image/landing_page.svg" alt="Projeto StudyBoost" class="image__project"></a>   
+
+            <article class="project__container reveal">
+                <a href="https://study-boost-smoky.vercel.app/" target="_blank" rel="noopener noreferrer" class="project__media">
+                    <img src="image/landing_page.svg" alt="Captura de tela do projeto StudyBoost" class="image__project" width="400" height="284" loading="lazy" decoding="async">
+                </a>
                 <div class="project__container__text">
                     <h3 class="project__name">StudyBoost</h3>
-                    <p class="project__description">É uma plataforma de aprendizado com IA voltada para facilitar o
-                        estudo a partir de conteúdos em PDF que o usuário envia.</p>
-                    <a href="https://study-boost-smoky.vercel.app/" target="_blank" class="link__project">Ver projeto ></a>
+                    <p class="project__description">
+                        É uma plataforma de aprendizado com IA voltada para facilitar o estudo a partir de conteúdos em
+                        PDF que o usuário envia.
+                    </p>
+                    <a href="https://study-boost-smoky.vercel.app/" target="_blank" rel="noopener noreferrer" class="link__project">Ver projeto &gt;</a>
                 </div>
-            </div>
+            </article>
+
             <hr class="reveal">
-            <div class="project__container reveal">
-                <a href="https://oevemgoncalves.github.io/alurabook/" target="_blank"><img src="image/pagina_alurabook.svg" alt="Projeto AluraBook. Criado no curso da Alura" class="image__project"></a>
+
+            <article class="project__container reveal">
+                <a href="https://oevemgoncalves.github.io/alurabook/" target="_blank" rel="noopener noreferrer" class="project__media">
+                    <img src="image/pagina_alurabook.svg" alt="Captura de tela do projeto AluraBook" class="image__project" width="400" height="243" loading="lazy" decoding="async">
+                </a>
                 <div class="project__container__text">
                     <h3 class="project__name">AluraBook</h3>
-                    <p class="project__description">O AluraBooks é um site inspirado em um projeto da Alura, que simula
-                        uma livraria online de livros técnicos.</p>
-                    <a href="https://oevemgoncalves.github.io/alurabook/" target="_blank" class="link__project">Ver projeto ></a>
+                    <p class="project__description">
+                        O AluraBooks é um site inspirado em um projeto da Alura, que simula uma livraria online de
+                        livros técnicos.
+                    </p>
+                    <a href="https://oevemgoncalves.github.io/alurabook/" target="_blank" rel="noopener noreferrer" class="link__project">Ver projeto &gt;</a>
                 </div>
-            </div>
+            </article>
+
             <hr class="reveal">
-            <div class="project__container reveal">
-                <a href="https://oevemgoncalves.github.io/projeto-android/" target="_blank"><img src="image/android.svg" alt="Projeto Android" class="image__project"></a>
+
+            <article class="project__container reveal">
+                <a href="https://oevemgoncalves.github.io/projeto-android/" target="_blank" rel="noopener noreferrer" class="project__media">
+                    <img src="image/android.svg" alt="Captura de tela do projeto Android" class="image__project" width="400" height="284" loading="lazy" decoding="async">
+                </a>
                 <div class="project__container__text">
-                    <h3 class="project__name">Como surgio o mascote do Android</h3>
-                    <p class="project__description">Este é um site que conta a história de como o mascote do Android foi
-                        criado.</p>
-                    <a href="https://oevemgoncalves.github.io/projeto-android/" target="_blank" class="link__project">Ver projeto ></a>
+                    <h3 class="project__name">Como surgiu o mascote do Android</h3>
+                    <p class="project__description">
+                        Este é um site que conta a história de como o mascote do Android foi criado.
+                    </p>
+                    <a href="https://oevemgoncalves.github.io/projeto-android/" target="_blank" rel="noopener noreferrer" class="link__project">Ver projeto &gt;</a>
                 </div>
-            </div>
+            </article>
+
             <hr class="reveal">
-            <div class="project__container reveal">
-                <a href="https://oevemgoncalves.github.io/projeto-cordel/" target="_blank"><img src="image/projeto-cordel.png" alt="Projeto Cordel" class="image__project"></a>
+
+            <article class="project__container reveal">
+                <a href="https://oevemgoncalves.github.io/projeto-cordel/" target="_blank" rel="noopener noreferrer" class="project__media">
+                    <img src="image/projeto-cordel.png" alt="Captura de tela do Projeto Cordel" class="image__project" width="400" height="284" loading="lazy" decoding="async">
+                </a>
                 <div class="project__container__text">
                     <h3 class="project__name">Projeto Cordel</h3>
-                    <p class="project__description">Este é um site que apresenta um projeto de cordel digital.</p>
-                    <a href="https://oevemgoncalves.github.io/projeto-cordel/" target="_blank" class="link__project">Ver projeto ></a>
+                    <p class="project__description">
+                        Este é um site que apresenta um projeto de cordel digital.
+                    </p>
+                    <a href="https://oevemgoncalves.github.io/projeto-cordel/" target="_blank" rel="noopener noreferrer" class="link__project">Ver projeto &gt;</a>
                 </div>
-            </div>
-
-            <!-- <a href="mais-projetos.html" target="_self" class="project__link">Mais Projetos ></a> -->
+            </article>
         </section>
 
         <section class="fifth__session" id="contact">
-            <div class="contact__container">
-                <!-- <img src="image/oevem_pequeno.svg" alt="Foto de Oevem" class="contact__image"> -->
-                <p class="text reveal">Vamos trabalhar</p>
+            <div class="contact__heading reveal">
+                <h2 class="text">
+                    Vamos trabalhar<br>
+                    <span class="secondary__text">juntos</span>
+                </h2>
             </div>
-            <p class="text secundary__text reveal">juntos</p>
-            <hr class="hr__contact">
-            <div>
-                <a href="mailto:oevemrodrigues2@gmail.com" class="btn contact__link reveal">oevemrodrigues2@gmail.com</a>
-                <!-- <button id="btnContact" class="btn reveal">+92 992199344 / 92 984448956</button> -->
-                <p id="mensagem" class="mensagem"></p>
+
+            <hr class="hr__contact reveal">
+
+            <div class="contact__actions reveal">
+                <a href="mailto:oevemrodrigues2@gmail.com" class="btn contact__link">oevemrodrigues2@gmail.com</a>
             </div>
 
             <div class="mobile__social"></div>
@@ -129,13 +175,11 @@
     </main>
 
     <footer class="footer">
-        <div>
-            <p class="contact__text">redes sociais</p>
-            <!-- <a href="https://www.instagram.com/oevemrodrigues/" target="_blank" class="footer__link">Instagran</a> -->
-            <a href="https://www.linkedin.com/in/oevem-rodrigues-a1b915311" target="_blank" class="footer__link">LinkedIn</a>
+        <div class="footer__content">
+            <p class="contact__text">Redes sociais</p>
+            <a href="https://www.linkedin.com/in/oevem-rodrigues-a1b915311" target="_blank" rel="noopener noreferrer" class="footer__link">LinkedIn</a>
         </div>
     </footer>
-    <script src="animation.js"></script>
 </body>
 
 </html>

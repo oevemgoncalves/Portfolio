@@ -1,123 +1,171 @@
-//animação do menu ao passar o curso
-const magneticItems = document.querySelectorAll(".link__menu");
-magneticItems.forEach(item => {
-    let xForce = 0;
-    let yForce = 0;
+(() => {
+    "use strict";
 
-    item.addEventListener("mousemove", (e) => {
-        const rect = item.getBoundingClientRect();
-        const x = e.clientX - (rect.left + rect.width / 2);
-        const y = e.clientY - (rect.top + rect.height / 2);
+    const MOBILE_QUERY = "(max-width: 768px)";
+    const SCROLL_THRESHOLD = 10;
 
-        xForce = x * 0.35;   // mais forte, porém suave
-        yForce = y * 0.35;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const supportsHoverPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const mobileViewport = window.matchMedia(MOBILE_QUERY);
 
-        item.style.transform = `translate(${xForce}px, ${yForce}px)`;
-    });
-
-    item.addEventListener("mouseleave", () => {
-        item.style.transform = "translate(0, 0)";
-    });
-});
-
-//menu hamburger
-const hamburger = document.querySelector(".hamburger");
-const menu = document.querySelector(".list__menu");
-const body = document.body; // Adiciona referência ao body
-
-hamburger.addEventListener("click", () => {
-    hamburger.classList.toggle("active");
-    menu.classList.toggle("open");
-
-    // NOVIDADE: Adiciona ou remove a classe no-scroll no body
-    if (menu.classList.contains("open")) {
-        // Bloqueia a rolagem quando o menu abre
-        body.classList.add("no-scroll");
-    } else {
-        // Restaura a rolagem quando o menu fecha
-        body.classList.remove("no-scroll");
-    }
-});
-
-// === Alterar menu ao rolar ===
-const header = document.querySelector(".header");
-const firstSession = document.querySelector(".first__session");
-
-window.addEventListener("scroll", () => {
-    if (window.scrollY > 10) {  // qualquer rolagem
-        header.classList.add("scrolled");
-    } else {
-        header.classList.remove("scrolled");
-    }
-});
-
-// Fechar o menu ao clicar em qualquer item
-document.querySelectorAll(".link__menu").forEach(link => {
-    link.addEventListener("click", () => {
-        hamburger.classList.remove("active");
-        menu.classList.remove("open");
-        body.classList.remove("no-scroll"); // NOVIDADE: Garante que o scroll volte ao fechar
-    });
-});
-
-const social = document.querySelector(".contact__images")
-const mobileSocial = document.querySelector(".mobile__social")
-const originalPlace = document.querySelector("#socialOriginal")
-
-function handleSocialIcons() {
-    if (window.innerWidth <= 768) {
-        if (!mobileSocial.contains(social)) {
-            mobileSocial.appendChild(social)
+    function initMagneticLinks() {
+        if (!supportsHoverPointer.matches || prefersReducedMotion.matches) {
+            return;
         }
-    } else {
-        if (!originalPlace.contains(social)) {
-            originalPlace.appendChild(social)
-            console.log("icons voltaram oa lugar original")
-        }
+
+        const magneticItems = document.querySelectorAll(".link__menu");
+
+        magneticItems.forEach((item) => {
+            item.addEventListener("mousemove", (event) => {
+                const rect = item.getBoundingClientRect();
+                const offsetX = (event.clientX - (rect.left + rect.width / 2)) * 0.3;
+                const offsetY = (event.clientY - (rect.top + rect.height / 2)) * 0.3;
+
+                item.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+            });
+
+            item.addEventListener("mouseleave", () => {
+                item.style.transform = "";
+            });
+        });
     }
-}
 
-handleSocialIcons()
-window.addEventListener("resize", handleSocialIcons)
-console.log("img add com suceso")
+    function initNavigation() {
+        const header = document.querySelector(".header");
+        const hamburger = document.querySelector(".hamburger");
+        const menu = document.querySelector(".list__menu");
+        const menuLinks = document.querySelectorAll(".link__menu");
 
-
-//copiar numero
-const btnContato = document.getElementById("btnContact");
-const mensagem = document.getElementById("mensagem");
-const numero = "+55 92 992199344 / +55 92 984448956"; // coloque seu número aqui
-
-/*
-btnContato.addEventListener("click", () => {
-    // Copia o número para a área de transferência
-    navigator.clipboard.writeText(numero).then(() => {
-        // Mostra a mensagem
-        alert("Número copiado!")
-        mensagem.classList.add("show");
-
-        // Esconde a mensagem depois de 2 segundos
-        setTimeout(() => {
-            mensagem.classList.remove("show");
-        }, 2000);
-    });
-});
-*/
-
-// ===== SCROLL REVEAL =====
-const reveals = document.querySelectorAll('.reveal');
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-        } else {
-            // remove quando sai da tela
-            entry.target.classList.remove('active');
+        if (!header || !hamburger || !menu) {
+            return;
         }
-    });
-}, {
-    threshold: 0.12,
-    rootMargin: "0px 0px -10% 0px"
-});
 
-reveals.forEach(el => observer.observe(el));
+        function setMenuOpen(isOpen) {
+            if (isOpen && header.classList.contains("scrolled") && !mobileViewport.matches) {
+                menu.classList.add("drawer-animated");
+                void menu.offsetWidth;
+            }
+
+            hamburger.classList.toggle("active", isOpen);
+            menu.classList.toggle("open", isOpen);
+            document.body.classList.toggle("no-scroll", isOpen);
+            hamburger.setAttribute("aria-expanded", String(isOpen));
+            hamburger.setAttribute(
+                "aria-label",
+                isOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"
+            );
+        }
+
+        function updateHeaderOnScroll() {
+            const isScrolled = window.scrollY > SCROLL_THRESHOLD;
+            header.classList.toggle("scrolled", isScrolled);
+
+            if (!isScrolled) {
+                menu.classList.remove("drawer-animated");
+                if (!mobileViewport.matches && menu.classList.contains("open")) {
+                    setMenuOpen(false);
+                }
+            }
+        }
+
+        hamburger.addEventListener("click", () => {
+            setMenuOpen(!menu.classList.contains("open"));
+        });
+
+        menuLinks.forEach((link) => {
+            link.addEventListener("click", () => {
+                if (menu.classList.contains("open")) {
+                    setMenuOpen(false);
+                }
+            });
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && menu.classList.contains("open")) {
+                setMenuOpen(false);
+                hamburger.focus();
+            }
+        });
+
+        document.addEventListener("click", (event) => {
+            if (!menu.classList.contains("open")) {
+                return;
+            }
+
+            const clickedInsideMenu = menu.contains(event.target);
+            const clickedHamburger = hamburger.contains(event.target);
+
+            if (!clickedInsideMenu && !clickedHamburger) {
+                setMenuOpen(false);
+            }
+        });
+
+        mobileViewport.addEventListener("change", () => {
+            if (menu.classList.contains("open")) {
+                setMenuOpen(false);
+            }
+        });
+
+        window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
+        updateHeaderOnScroll();
+    }
+
+    function initResponsiveSocialIcons() {
+        const socialIcons = document.querySelector(".contact__images");
+        const mobileContainer = document.querySelector(".mobile__social");
+        const desktopContainer = document.querySelector("#socialOriginal");
+
+        if (!socialIcons || !mobileContainer || !desktopContainer) {
+            return;
+        }
+
+        function placeSocialIcons(isMobile) {
+            const target = isMobile ? mobileContainer : desktopContainer;
+            if (!target.contains(socialIcons)) {
+                target.appendChild(socialIcons);
+            }
+        }
+
+        placeSocialIcons(mobileViewport.matches);
+        mobileViewport.addEventListener("change", (event) => {
+            placeSocialIcons(event.matches);
+        });
+    }
+
+    function initScrollReveal() {
+        const revealElements = document.querySelectorAll(".reveal");
+
+        if (!revealElements.length) {
+            return;
+        }
+
+        if (prefersReducedMotion.matches || !("IntersectionObserver" in window)) {
+            revealElements.forEach((el) => el.classList.add("active"));
+            return;
+        }
+
+        document.documentElement.classList.add("js-enabled");
+
+        const observer = new IntersectionObserver(
+            (entries, currentObserver) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                        currentObserver.unobserve(entry.target);
+                    }
+                });
+            },
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -8% 0px",
+            }
+        );
+
+        revealElements.forEach((el) => observer.observe(el));
+    }
+
+    initMagneticLinks();
+    initNavigation();
+    initResponsiveSocialIcons();
+    initScrollReveal();
+})();

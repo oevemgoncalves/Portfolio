@@ -1,71 +1,47 @@
 @media screen and (min-width: 1650px) {
-    .header {
-        height: 140px;
-        position: fixed;
-        width: 100%;
+    :root {
+        --header-height: 112px;
+        --container-max: 1040px;
     }
 
     .image__logo {
-        width: 450px;
-        height: 90px;
-    }
-
-    .list__menu {
-        width: 450px;
-        margin-right: 150px;
+        width: 420px;
     }
 
     .link__menu {
-        font-size: 2em;
+        font-size: 1.5rem;
     }
 
     .initial__text {
-        font-size: 2.4em;
+        font-size: 1.75rem;
     }
 
     .text__name {
-        font-size: 80px;
+        font-size: 5rem;
     }
 
     .text__cargo {
-        font-size: 40px;
+        font-size: 2.5rem;
     }
 
     .effect__text {
-        font-size: 80px;
+        font-size: 4.75rem;
     }
 
-    .about-me__link {
-        font-size: 2em;
-    }
-
-    .project__container {
-        align-items: start;
-        width: 1024px;
-    }
-
-    .project__title {
-        font-size: 3.2em;
+    .project__title,
+    .about-me__title {
+        font-size: 3.25rem;
     }
 
     .project__name {
-        font-size: 2.5em;
+        font-size: 2.25rem;
     }
 
     .project__description {
-        font-size: 1.5em;
+        font-size: 1.35rem;
     }
 
     .link__project {
-        font-size: 1.2em;
-    }
-
-    hr {
-        background-color: antiquewhite;
-        max-width: 1024px;
-    }
-
-    .project__link {
-        font-size: 1.5em;
+        font-size: 1.15rem;
     }
 }
